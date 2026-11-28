@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kết nối TikTok – Tanix Reels</title><link rel="stylesheet" href="../style.css"></head><body>
+<h1>Kết nối TikTok</h1><div id="out"></div>
+<script>
+const q=new URLSearchParams(location.search),c=q.get("code"),e=q.get("error"),o=document.getElementById("out");
+if(c){o.innerHTML='<p>Đã cho phép. Anh bấm nút để chép mã, rồi dán vào ô TikTok trong app Tanix (trong vài phút, mã hết hạn nhanh):</p><div class="code" id="c"></div><button id="b">Chép mã</button>';
+document.getElementById("c").textContent=c;
+document.getElementById("b").onclick=()=>{navigator.clipboard.writeText(c).then(()=>{document.getElementById("b").textContent="✅ Đã chép"},()=>{const r=document.createRange();r.selectNode(document.getElementById("c"));getSelection().removeAllRanges();getSelection().addRange(r)})};}
+else{o.innerHTML='<p>Chưa nhận được mã. '+(e?('Lỗi: '+String(e).replace(/[<>&]/g,"")+'. '):'')+'Anh thử kết nối lại từ app Tanix.</p>';}
+</script>
+<footer><a href="../index.html">Trang chủ</a></footer>
+</body></html>
